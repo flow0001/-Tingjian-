@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none';form-action 'none';base-uri 'none';object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>第一次用听见 · 从这里开始</title>
+<style>
+:root{color-scheme:light dark;--page:#f6f6f0;--paper:#fffefa;--text:#223932;--muted:#52665e;--rule:#d7dfd4;--pine:#155345;--inverse:#fff;--wash:#e3eee6;--gold:#866133}
+@media(prefers-color-scheme:dark){:root{--page:#14201d;--paper:#1d2b26;--text:#e4f1e7;--muted:#adbfba;--rule:#3b5049;--pine:#b2dfc9;--inverse:#112d24;--wash:#253f35;--gold:#e6bf8a}}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--text);font:16px/1.75 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+header,main,footer{width:min(980px,calc(100% - 64px));margin:auto}
+header,.brand,.tabs,.cap,.copyline,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.cap,.row{justify-content:space-between}
+header{border-bottom:1px solid var(--rule);padding:21px 0}
+.brand{font:600 23px Georgia,"Songti SC",SimSun,serif;color:var(--pine)}
+.brand svg{width:36px;height:36px}.brand small{letter-spacing:3px;font:500 12px system-ui;letter-spacing:3px;margin-left:3px}
+small,.hint,footer,.row{color:var(--muted);font-size:14px}
+h1,h2,h3,p{margin:0}h1{font:600 clamp(32px,5vw,47px)/1.35 Georgia,"Songti SC",SimSun,serif;letter-spacing:1px;margin:36px 0 9px}
+.lead{font-size:17px;color:var(--muted);max-width:42em}
+h2{font-size:19px;font-weight:600}h3{font-size:17px}
+button{color:inherit;background:var(--paper);font:inherit;font-size:15px;font-weight:550;line-height:1.45;cursor:pointer;padding:10px 17px;border:1px solid var(--rule);border-radius:10px;min-height:44px}
+button:hover{border-color:var(--pine)}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button[aria-pressed=true],button.primary{border-color:var(--pine);background:var(--pine);color:var(--inverse)}
+.tabs{margin:25px 0 18px;gap:7px}.tabs button{border-radius:30px;padding-inline:17px}
+.scene{display:grid;grid-template-columns:1.08fr 1fr;gap:30px;align-items:stretch}
+.copyarea{padding:24px;border-radius:19px;background:var(--paper);border:1px solid var(--rule);display:flex;flex-direction:column;align-items:stretch;gap:14px;min-width:0}
+.kicker{font-size:13px;font-weight:600;color:var(--gold);letter-spacing:1.8px}
+#prompt,.installtext{user-select:all;overflow-wrap:anywhere;line-height:1.8}
+#prompt{font-size:20px}#prompt::first-line{font-weight:500}
+.copyline{margin-top:auto;gap:12px}.copyline span{font-size:13px;color:var(--pine)}
+.example{border-radius:19px;background:var(--wash);padding:24px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.example strong{color:var(--pine);font-size:15px}.example p{font-size:18px}
+.example .hint{margin-top:auto;border-top:1px solid var(--rule);padding-top:10px}
+details{border-bottom:1px solid var(--rule);padding:15px 0}
+summary{cursor:pointer;font-weight:540;list-style:none;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";color:var(--pine);font-size:20px}details[open] summary:after{content:"−"}
+details p{margin:10px 0;max-width:49em}
+.install{margin-top:28px;border-block:1px solid var(--rule);padding:14px 0}
+.install summary{color:var(--pine)}
+.installtext{padding:14px 19px;border-radius:12px;background:var(--paper);border:1px solid var(--rule);margin:14px 0;font-size:15px}
+aside{margin-top:25px;border-left:3px solid var(--pine);padding-left:17px;font-size:15px}
+aside p{margin-top:3px;color:var(--muted)}
+.more{margin:35px 0 30px}
+.more h2{font-size:18px;margin-bottom:4px}
+footer{padding-bottom:26px;font-size:13px}a{color:var(--pine);text-underline-offset:4px}
+code{font:500 .95em ui-monospace,monospace;color:var(--pine)}
+[hidden]{display:none!important}
+@media(max-width:730px){header,main,footer{width:calc(100% - 36px)}header{padding:15px 0}.scene{grid-template-columns:1fr;gap:13px}.brand small{display:none}h1{margin-top:23px}.lead{font-size:16px}.install{margin-top:19px}.tabs{gap:5px;margin:20px 0 13px}.tabs button{font-size:14px;padding:8px 13px}.copyarea,.example{padding:18px;gap:12px}#prompt,.example p{font-size:17px}.brand svg{width:31px;height:31px}.copyline{gap:8px}.tabs button{flex:1 1 auto}.more{margin:24px 0}.hint{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="currentColor"/><path d="M9 23q4 0 6-11 2-7 4 9t4 0q3-14 5-5t5 3" stroke="var(--inverse)" stroke-width="2" stroke-linecap="round"/></svg>听见 <small>TINGJIAN</small></div>
+<small>Codex 新手指南</small>
+</header>
+<main>
+<h1>从一句话开始</h1>
+<p class="lead">听见是一个中文 AI 倾听助手。你不用整理好心情再来，也可以先用虚构的故事试一试。</p>
+<details id="install" class="install">
+<summary>刚拿到压缩包？点这里看安装步骤</summary>
+<p>准备好听见的压缩包和电脑上的 Codex。解压后，找到里面有 <code>SKILL.md</code> 的 <code>tingjian</code> 文件夹。在 Codex 里打开这个文件夹，复制下面这段话发给它。</p>
+<div id="request" class="installtext">请检查当前文件夹里的「听见」Skill，把它安装到我的个人技能目录，确认能识别 $tingjian。如果已安装，请保留原版，不要覆盖。先只用聊天功能，不运行安装脚本、不读取笔记。完成后，告诉我该发的第一句话。</div>
+<div class="copyline"><button class="primary" id="copyInstall" type="button">复制安装请求</button><span id="installResult" role="status"></span></div>
+<p class="hint">看到安装成功的提示后，在 Codex 新对话里发 <code>$tingjian</code>。能看到听见的回应就可以开始。普通聊天不用先装 Python，也不用设置密码。</p>
+</details>
+<nav id="choices" class="tabs" aria-label="挑一句开场白">
+<button type="button" aria-pressed="true">先试试看</button>
+<button type="button" aria-pressed="false">只想倾诉</button>
+<button type="button" aria-pressed="false">想理一理</button>
+<button type="button" aria-pressed="false">练习怎么说</button>
+</nav>
+<div class="scene" aria-live="polite">
+<section class="copyarea">
+<span class="kicker">发给 Codex</span>
+<p id="prompt">$tingjian 先用一件虚构的小事，演示一下你会怎么陪我聊。</p>
+<div class="copyline"><button id="copy" type="button" class="primary">复制开场白</button><span id="copyResult" role="status"></span></div>
+</section>
+<section class="example">
+<div class="cap"><strong>听见可能会这样回应</strong><small>虚构示例</small></div>
+<p id="reply">小林说，“好不容易盼到周末，我又答应替同事值班了。越想越委屈。”<br>听见说，“盼了那么久才等来的休息，一句「好」就让出去了。”</p>
+<div id="follow" class="hint">下一句可以回“接着演”，也可以换成你自己的事。</div>
+</section>
+</div>
+<aside><strong>你随时可以改主意</strong><p>“先别给建议。”　“我其实想说的是另一件事。”　“今天就到这儿。”</p></aside>
+<div class="more">
+<h2>需要时再看</h2>
+<details><summary>我真的不知道该说什么。</summary><p>只发 <code>$tingjian</code> 也可以。想看几个例子时，发 <code>$tingjian 帮助</code>。你可以回一个词，比如“累”，也可以说“先别问我，陪我待一会儿”。</p></details>
+<details><summary>聊过的事会自动记下来吗？</summary><p>听见默认不把聊天另存到长期记忆，也不主动翻看以前的笔记。聊天平台仍可能保留对话。你可以只说“今天从头聊，不留笔记”。</p><p>如果想下次接着聊，可以说“请先拟一句值得留下的话，等我确认再保存”。想启用时，可以先说“帮我准备加密笔记功能，先不要保存任何内容”。密码只在本机窗口或离线时间线中输入，请勿发送到聊天。密码遗失后无法恢复笔记。</p></details>
+<details><summary>想多了解自己，还能怎么用？</summary><p>“我总觉得一次没做好就全完了，陪我一步一步理清这个想法。”</p><p>“请给我看一份虚构的成长时间线，先不要读我的笔记。”</p><p>“只回顾我上个月保存的与答辩有关的内容，今天不用新建笔记。”</p></details>
+<details><summary>找不到听见怎么办？</summary><p>如果只下载了压缩包，先按上方安装说明操作。装好后在 Codex 中输入 <code>$</code> 查找 <code>tingjian</code>。若仍不显示，可以重启 Codex，或把这句话发给它。</p><p>“请只检查听见的安装路径和技能列表，暂时不要读取任何笔记。”</p><p><a href="https://developers.openai.com/codex/skills/" target="_blank" rel="noopener noreferrer">查看 Codex 技能使用说明</a></p></details>
+</div>
+</main>
+<footer>这是静态示例页，实际对话在 Codex 中进行。听见提供心理支持和自我探索，无法替代专业咨询或医疗服务。</footer>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const samples=[
+ [get('prompt').textContent,get('reply').innerText,get('follow').textContent],
+ ["$tingjian 今天好累。先听我说，不用问问题，也先别给建议。","好，我听着。今天已经够累了，想说多少就说多少。","你可以从今天最累的那一刻讲起，也可以先停在这里。"],
+ ["$tingjian 领导只回了一个“嗯”，我就一直想，是不是我做错了什么？","那个“嗯”很短，留给你猜的地方却很多。收到它之前，你给他发了什么？","也可以补一句“请一次只问我一个问题”。"],
+ ["$tingjian 同事又找我替班。我很想休息，又怕拒绝太生硬，帮我练一句。","可以试试这样说，“这周末我得留点时间休息，这次没法替你了。你早点问问其他人吧。”","继续说“你来扮演同事，我试着回复”，就能往下练。"]
+];
+const opts=Array.from(get("choices").children);
+opts.forEach((button,i)=>button.onclick=()=>{
+  opts.forEach((n,j)=>n.setAttribute("aria-pressed",String(j===i)));
+  const [q,r,next]=samples[i];
+  get("prompt").textContent=q;get("reply").innerText=r;get("follow").textContent=next;
+  get("copyResult").textContent="";
+});
+function copyFrom(source,status){
+  const element=get(source),label=get(status),value=element.textContent;
+  const done=()=>{if(element.textContent===value)label.textContent="已复制，粘贴到 Codex 即可";};
+  function manual(){
+    if(element.textContent!==value)return;
+    const range=document.createRange();
+    range.selectNodeContents(element);
+    const selection=window.getSelection();
+    selection.removeAllRanges();selection.addRange(range);
+    try{if(document.execCommand("copy")){done();return;}}catch{}
+    label.textContent="已选中文字，请用 ⌘C 或 Ctrl+C 复制";
+  }
+  try{if(navigator.clipboard?.writeText)navigator.clipboard.writeText(value).then(done,manual);else manual();}catch{manual();}
+}
+get('copy').onclick=()=>copyFrom('prompt','copyResult');
+get('copyInstall').onclick=()=>copyFrom('request','installResult');
+</script>
+</body>
+</html>

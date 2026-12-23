@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; connect-src 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>听见 · 个人成长时间线</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f6f0;--paper:#fffefa;--ink:#223932;--faint:#566961;--rule:#d9e0d6;--pine:#175548;--cream:#fff;--wash:#e2ede5;--t1:#765926;--t2:#326495;--t3:#17614b;--t4:#845475;--danger:#aa3520}
+@media(prefers-color-scheme:dark){:root{--bg:#151f1c;--paper:#1c2a26;--ink:#e4f1e7;--faint:#adbfba;--rule:#384944;--pine:#b2dfc9;--cream:#112d24;--wash:#263f34;--t1:#eed095;--t2:#a0c9ea;--t3:#92d9b8;--t4:#ecb5d1;--danger:#ffab92}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+[hidden]{display:none!important}header,main,footer{width:min(940px,calc(100% - 60px));margin:auto}
+header,.brand,.row,.tools,.meta,.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,.row{justify-content:space-between}header{padding:23px 0;border-bottom:1px solid var(--rule)}
+.brand{font:600 22px Georgia,"Songti SC",SimSun,serif;color:var(--pine);gap:9px}
+.brand svg{width:36px;height:36px}.brand small{font:500 11px system-ui;letter-spacing:3px;margin-left:4px}
+button,input,select{font:inherit;color:inherit;min-height:42px;border:1px solid var(--rule);border-radius:10px;padding:8px 13px;background:var(--paper);max-width:100%;min-width:0}
+button{font-size:14px;font-weight:550;cursor:pointer}
+button.primary,button[aria-pressed=true]{color:var(--cream);background:var(--pine);border-color:var(--pine)}
+button:disabled{opacity:.56;cursor:wait}
+button:hover{border-color:var(--pine)}:focus-visible{outline:3px solid var(--t2);outline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font:600 clamp(30px,4.6vw,42px)/1.3 Georgia,"Songti SC",SimSun,serif;letter-spacing:1px;margin:12px 0 10px}
+.intro{padding:39px 0 29px}.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;background:var(--wash);padding:3px 11px;border-radius:8px;color:var(--pine);font-weight:550}
+p,.muted,footer{color:var(--faint);font-size:14px}.tools{justify-content:space-between;gap:16px;padding-bottom:21px;border-bottom:1px solid var(--rule)}
+.buttons{gap:7px}.buttons button{border-radius:30px;padding:6px 16px;min-height:38px}
+#search{flex:1 1 150px;max-width:245px;font-size:15px}
+.meta{font-size:13px;color:var(--faint);margin-top:16px;gap:8px;font-variant-numeric:tabular-nums}
+#months{padding:14px 0 24px}.month{display:grid;grid-template-columns:143px 1fr;gap:18px;margin-top:15px}
+.month h2{font:600 22px Georgia,"Songti SC",serif;padding-top:11px;letter-spacing:.2px}
+.month h2 small{display:block;font:400 13px system-ui;color:var(--faint);margin:6px 0}
+.entries{border-left:1px solid var(--rule);padding-left:26px;min-width:0}
+article{position:relative;background:var(--paper);border:1px solid var(--rule);border-radius:14px;margin:0 0 14px;padding:15px 21px 18px}
+article:before{content:"";position:absolute;left:-32.5px;top:25px;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 5px var(--bg);background:var(--dot)}
+.stamp{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:13px;color:var(--faint);margin-bottom:6px}
+.stamp b{color:var(--dot);font-weight:600}article p{font-size:17px;line-height:1.8;color:var(--ink);overflow-wrap:anywhere}
+footer{padding:16px 0 38px;border-top:1px solid var(--rule);font-size:13px}
+dialog{padding:26px;background:var(--paper);color:var(--ink);width:min(530px,95%);border-radius:18px;border:1px solid var(--rule)}
+dialog::backdrop{background:#061b17a6}dialog h2{font-size:23px;margin-bottom:5px}
+dialog p,dialog label,details{font-size:14px}details{margin-top:10px;color:var(--faint)}summary{cursor:pointer}code{overflow-wrap:anywhere}
+dialog label{display:grid;gap:4px;min-width:0}dialog input,dialog select{width:100%;font-size:16px}
+.filters{margin:16px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#unlock{margin-top:13px;display:flex;justify-content:end;gap:12px}
+#error{color:var(--danger);margin-top:8px}#nothing{margin:30px 0}
+@media(max-width:680px){header,main,footer{width:calc(100% - 32px)}header{padding:16px 0}.brand small{display:none}.intro{padding:26px 0 20px}
+.buttons{gap:5px}.buttons button{padding:7px 11px;min-height:42px}.month{grid-template-columns:1fr;gap:12px;margin-top:2px}.month h2{display:flex;gap:12px;align-items:center;font-size:20px}.entries{margin-left:7px;padding-left:17px}article{padding:13px 14px}article:before{left:-23px;top:20px}article p{font-size:16px}.tools{gap:10px}#search{max-width:100%;font-size:16px}button{min-height:44px}dialog{padding:20px}}
+@media(max-width:435px){.filters{grid-template-columns:1fr}.buttons button{padding:4px 9px;font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="currentColor"/><path d="M9 23q4 0 6-11 2-7 4 9t4 0q3-14 5-5t5 3" stroke="var(--cream)" stroke-width="2" stroke-linecap="round"/></svg>听见 <small>TINGJIAN</small></div>
+<div class="row"><button id="lock" hidden>锁定并清屏</button><button id="open" class="primary">打开加密笔记</button></div>
+</header>
+<main>
+<section class="intro">
+<span id="mode" class="eyebrow">示例 · 以下为虚构记录</span>
+<h1>个人成长时间线</h1>
+<p id="hint">回看自己留下的想法、尝试和变化。按保存日期排列。</p>
+</section>
+<section class="tools" aria-label="筛选已显示的笔记">
+<div id="kinds" class="buttons" role="group" aria-label="类别"></div>
+<input id="search" type="search" aria-label="在已选范围内搜索" placeholder="搜索笔记内容" maxlength="180" autocomplete="off" spellcheck="false">
+<button id="order" aria-label="切换时间顺序">最早在前 ↑</button>
+</section>
+<div class="meta" id="counts" aria-live="polite"></div>
+<div id="months"></div>
+<p id="nothing" hidden>这个范围内没有匹配的笔记。</p>
+</main>
+<footer>只在当前页面解密，不上传、不保存副本。记录数量和间隔无法说明情绪好坏。离开前请锁定页面。</footer>
+<dialog id="picker" aria-labelledby="pick-title">
+<h2 id="pick-title">在本机查看</h2>
+<p>请选择听见 v3 加密笔记。解锁前可限定显示范围，之后只能在此范围内继续筛选。</p>
+<details><summary>在哪里找到笔记？</summary>
+<p>Mac 可在选择文件时按 ⌘ ⇧ G，输入<br><code>~/Library/Application Support/Tingjian/notes.json</code></p>
+<p>Windows 选择文件时可输入<br><code>%LOCALAPPDATA%\Tingjian\notes.json</code></p>
+<p>还没有笔记时可直接浏览示例。旧明文文件需先通过听见迁移，请勿上传。</p></details>
+<div class="filters">
+<label style="grid-column:1/-1">本机文件<input id="source" type="file" accept=".json,application/json"></label>
+<label>开始日期<input type="date" id="start"></label>
+<label>结束日期<input type="date" id="end"></label>
+<label>限定类别<select id="choose"></select></label>
+<label>限定关键词<input id="keyword" type="text" autocomplete="off" maxlength="180" spellcheck="false"></label>
+<label style="grid-column:1/-1">记忆密码<input id="pw" type="password" maxlength="1024" autocomplete="off" spellcheck="false"></label>
+</div>
+<p>解锁后闲置 5 分钟将清屏。忘记密码无法找回。</p>
+<p id="error" role="alert"></p>
+<div id="unlock"><button id="cancel">取消</button><button id="ok" class="primary">解锁查看</button></div>
+</dialog>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const palette={体会:"var(--t3)",线索:"var(--t1)",办法:"var(--t2)",偏好:"var(--t4)"};
+const demo=[
+ ["2026-03-04","线索","答应替班的时候很干脆，回到家才发现，我其实很想把周末留给自己。"],
+ ["2026-03-16","体会","我愿意帮忙，也会感到累。这两件事可以同时发生。"],
+ ["2026-03-27","办法","先说一句“我看看安排，晚点给你答复”，给自己一点时间。"],
+ ["2026-04-09","体会","今天还是答应了，但这次我先看了日程，知道自己能帮到哪里。"],
+ ["2026-04-21","偏好","有时先让我说一会儿，比立刻帮我想办法更有用。"],
+ ["2026-05-03","办法","跟同事商量了换班的时间。周六上午，我终于去逛了那家想去的书店。"],
+ ["2026-05-18","线索","拒绝之后还是会内疚。下次想聊聊，我对“够朋友”到底有什么要求。"]
+].map(([date,kind,text])=>({date,kind,text}));
+let current=demo, filter="全部", newest=false, timer=0, epoch=0, live=false;
+function node(tag,text){const item=document.createElement(tag);item.textContent=text;return item;}
+function selectRows(rows,scope){
+  return rows.filter(r=>(!scope.start||r.date>=scope.start)&&(!scope.end||r.date<=scope.end)
+    &&(!scope.kind||scope.kind==="全部"||r.kind===scope.kind)
+    &&r.text.toLowerCase().includes((scope.keyword||"").toLowerCase()));
+}
+function render(){
+  for(const b of el("kinds").children)b.setAttribute("aria-pressed",String(b.textContent===filter));
+  el("order").textContent=newest?"最近在前 ↓":"最早在前 ↑";
+  const list=selectRows(current,{kind:filter,keyword:el("search").value.trim()}).sort((a,b)=>a.date.localeCompare(b.date));
+  el("counts").textContent=list.length?list[0].date+"  —  "+list[list.length-1].date+"　 · 　"+list.length+" 条记录":"0 条记录";
+  if(newest)list.reverse();
+  el("months").replaceChildren();el("nothing").hidden=!!list.length;
+  let last=null,box=null;
+  for(const r of list){
+    const month=r.date.slice(0,7);
+    if(month!==last){
+      last=month;
+      const section=node("section","");section.className="month";
+      const heading=node("h2",parseInt(month.slice(5),10)+" 月");heading.append(node("small",month.slice(0,4)+" 年"));
+      box=node("div","");box.className="entries";section.append(heading,box);el("months").append(section);
+    }
+    const item=node("article","");item.style.setProperty("--dot",palette[r.kind]);
+    const stamp=node("div","");stamp.className="stamp";
+    const day=node("time",r.date.slice(5).replace("-"," 月 ")+" 日");day.dateTime=r.date;
+    stamp.append(day,node("b",r.kind));
+    if(r.updated)stamp.append(node("span",r.updated+" 更新"));
+    const body=node("p",r.text);body.dir="auto";item.append(stamp,body);box.append(item);
+  }
+}
+function bytes(str){
+  if(typeof str!=="string")throw Error();
+  const a=atob(str); if(btoa(a)!==str)throw Error();
+  return Uint8Array.from(a,c=>c.charCodeAt(0));
+}
+async function unlockVault(env,password,scope){
+  if(env.version!==3||Object.keys(env).sort().join(",")!=="data,nonce,salt,version")throw Error();
+  const enc=new TextEncoder(),salt=bytes(env.salt),iv=bytes(env.nonce),data=bytes(env.data);
+  if(iv.length!==12||salt.length!==16||data.length<16)throw Error();
+  const material=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:600000,hash:"SHA-256"},material,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const aad=enc.encode("Tingjian/v3/AES-256-GCM/PBKDF2-SHA256/600000");
+  const decrypted=await crypto.subtle.decrypt({name:"AES-GCM",iv,additionalData:aad,tagLength:128},key,data);
+  const rows=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(decrypted));
+  const dateOK=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&new Date(x).toISOString().slice(0,10)===x;
+  if(!Array.isArray(rows)||rows.some(r=>!r||!Object.prototype.hasOwnProperty.call(palette,r.kind)||!dateOK(r.date)||
+      (r.updated&&!dateOK(r.updated))||typeof r.text!=="string"||Array.from(r.text).length>180))throw Error();
+  return selectRows(rows,scope);
+}
+function resetScope(){
+  for(const id of ["pw","source","keyword","start","end","choose"])el(id).value="";
+  el("choose").selectedIndex=0;el("error").textContent="";el("ok").disabled=false;
+}
+function setData(data,isPrivate){
+  current=data;live=isPrivate;filter="全部";newest=false;el("search").value="";
+  el("mode").textContent=live?"本机笔记 · 已解锁":"示例 · 以下为虚构记录";
+  el("hint").textContent=live?"按保存日期排列。闲置 5 分钟后自动锁定，修改文件后需重新打开。":"回看自己留下的想法、尝试和变化。按保存日期排列。";
+  el("open").hidden=live;el("lock").hidden=!live;render();renew();
+}
+function renew(){
+  clearTimeout(timer);
+  if(live)timer=setTimeout(lock,300000);
+}
+function lock(){
+  epoch++;if(el("picker").open)el("picker").close();
+  resetScope();setData(demo,false);
+}
+for(const k of ["全部",...Object.keys(palette)]){
+  const b=node("button",k);b.onclick=()=>{filter=k;render();};el("kinds").append(b);
+  el("choose").append(node("option",k));
+}
+el("search").oninput=render;
+el("order").onclick=()=>{newest=!newest;render();};
+el("open").onclick=()=>{resetScope();el("picker").showModal();};
+el("cancel").onclick=lock;
+el("picker").addEventListener("cancel",()=>{epoch++;resetScope();});
+el("lock").onclick=lock;
+el("pw").onkeydown=e=>{if(e.key==="Enter")el("ok").click();};
+el("ok").onclick=async()=>{
+  const f=el("source").files[0],scope={};
+  for(const k of ["start","end","keyword"])scope[k]=el(k).value.trim();
+  scope.kind=el("choose").value;
+  const error=el("error");
+  if(!globalThis.crypto?.subtle){error.textContent="此浏览器未提供本机解密，请用新版 Edge、Chrome 或 Safari 打开。";return;}
+  if(!f||!el("pw").value){error.textContent="请选择加密文件并输入密码。";return;}
+  if(f.size>16777216){error.textContent="文件过大。";return;}
+  if(scope.end&&scope.start>scope.end){error.textContent="请检查日期范围。";return;}
+  const token=++epoch;
+  let password=el("pw").value;
+  el("pw").value="";el("ok").disabled=true;
+  error.textContent="";
+  try{
+    const env=JSON.parse(await f.text());
+    if(token!==epoch)return;
+    if(env.version===1){error.textContent="检测到旧明文文件，请先在听见中授权加密迁移。";return;}
+    const data=await unlockVault(env,password,scope);
+    if(token!==epoch)return;
+    el("picker").close();resetScope();setData(data,true);
+  }catch{if(token===epoch)error.textContent="无法解锁，请检查文件和密码。";}
+  finally{password="";if(token===epoch)el("ok").disabled=false;}
+};
+for(const event of ["pointerdown","keydown","scroll"])document.addEventListener(event,renew,{passive:true});
+window.addEventListener("pagehide",lock);
+render();
+</script>
+</body>
+</html>

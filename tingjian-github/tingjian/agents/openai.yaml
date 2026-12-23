@@ -1,0 +1,4 @@
+interface:
+  display_name: "听见 · 中文心理陪伴"
+  short_description: "从一句话开始，想倾诉、理清思绪或练习怎么说，都可以慢慢来"
+  default_prompt: "$tingjian 我想聊聊，还没想好从哪儿说起。"

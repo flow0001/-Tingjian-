@@ -4,7 +4,7 @@
 
 **一个可以从一句“有点累”开始的中文 AI 心理陪伴助手。**
 
-听见是为 Codex 设计的 Skill。你可以直接倾诉，和它梳理一件反复挂心的事，或排练一场难开口的对话。还没决定要不要说自己的事？先用虚构故事试聊。
+听见是为 Codex 设计的 Skill。你可以直接倾诉，和它梳理一件反复挂心的事，或排练一场难开口的对话。
 
 **个人非商业使用和学习免费，商业用途须事先取得书面授权。** 详见[使用许可](LICENSE)。
 
@@ -16,7 +16,7 @@
 
 复制下面这段话发给 Codex。
 
-> 请用 skill-installer 安装听见。技能目录是 https://github.com/flow0001/-Tingjian-/tree/main/tingjian-github/tingjian ，请将它安装到个人技能目录并检查能否识别 $tingjian。若已安装，请先保留原版，不要覆盖。先只使用聊天功能，不运行加密笔记配置脚本，不读取笔记。
+> 请用 skill-installer 安装听见。技能目录是 https://github.com/flow0001/-Tingjian-/tree/main/tingjian-github/tingjian ，请将它安装到个人技能目录并检查能否识别 $tingjian。
 
 ### 下载 ZIP 安装或先看示例
 
